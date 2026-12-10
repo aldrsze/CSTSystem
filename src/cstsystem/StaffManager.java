@@ -226,9 +226,10 @@ public class StaffManager {
             return;
         }
 
-        System.out.print("Approved? y/n [" + (user.approved ? "y" : "n") + "], 0 to cancel: ");
-        String approval = input.nextLine().trim();
-        if (ConsoleUI.isCancel(approval)) {
+        int approval = ConsoleUI.readYesNo(input,
+                "Approved? y/n [" + (user.approved ? "y" : "n") + "], 0 to cancel: ",
+                user.approved, true);
+        if (approval == -1) {
             ConsoleUI.printCancelled();
             return;
         }
@@ -240,13 +241,7 @@ public class StaffManager {
         if (!password.isEmpty()) {
             user.password = password;
         }
-        if (approval.equalsIgnoreCase("y")) {
-            user.approved = true;
-        } else if (approval.equalsIgnoreCase("n")) {
-            user.approved = false;
-        } else if (!approval.isEmpty()) {
-            System.out.println("Invalid approval choice; keeping current status.");
-        }
+        user.approved = approval == 1;
         System.out.println("Staff account updated.");
     }
 

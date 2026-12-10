@@ -32,13 +32,13 @@ public class TicketManager {
             ConsoleUI.printCancelled();
             return nextId;
         }
-        System.out.print("Is this a VIP (y/n, 0 to cancel): ");
-        String vipChoice = input.nextLine();
-        if (ConsoleUI.isCancel(vipChoice)) {
+        int vipAnswer = ConsoleUI.readYesNo(input,
+                "Is this a VIP (y/n, 0 to cancel): ", false, false);
+        if (vipAnswer == -1) {
             ConsoleUI.printCancelled();
             return nextId;
         }
-        boolean isVip = vipChoice.trim().equalsIgnoreCase("y");
+        boolean isVip = vipAnswer == 1;
 
         Ticket ticket = new Ticket(nextId, name, problem, isVip, assignedTo);
         add(ticket);
@@ -78,13 +78,14 @@ public class TicketManager {
             ConsoleUI.printCancelled();
             return;
         }
-        System.out.print("VIP? y/n [" + (ticket.isVip ? "y" : "n") + "], 0 to cancel: ");
-        String vipChoice = input.nextLine();
-        if (ConsoleUI.isCancel(vipChoice)) {
+        int vipAnswer = ConsoleUI.readYesNo(input,
+                "VIP? y/n [" + (ticket.isVip ? "y" : "n") + "], 0 to cancel: ",
+                ticket.isVip, true);
+        if (vipAnswer == -1) {
             ConsoleUI.printCancelled();
             return;
         }
-        boolean isVip = readVipChoice(ticket.isVip, vipChoice);
+        boolean isVip = vipAnswer == 1;
 
         System.out.println("Approved staff assignment (admin or username; 0 to cancel):");
         String assignedTo = readAssignment(staff, ticket.assignedTo, adminUsername);
@@ -106,20 +107,6 @@ public class TicketManager {
         }
         ticket.assignedTo = assignedTo;
         System.out.println("Ticket #" + ticket.id + " updated.");
-    }
-
-    private boolean readVipChoice(boolean currentValue, String answer) {
-        String choice = answer.trim();
-        if (choice.equalsIgnoreCase("y")) {
-            return true;
-        }
-        if (choice.equalsIgnoreCase("n")) {
-            return false;
-        }
-        if (!choice.isEmpty()) {
-            System.out.println("Invalid VIP choice; keeping the current value.");
-        }
-        return currentValue;
     }
 
     private String readAssignment(StaffManager staff, String current, String adminUsername) {

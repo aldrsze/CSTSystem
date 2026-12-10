@@ -43,8 +43,37 @@ public class ConsoleUI {
     }
 
     static boolean confirm(Scanner input, String action) {
-        System.out.print(action + " (y to confirm, 0 to cancel): ");
-        return input.nextLine().trim().equalsIgnoreCase("y");
+        while (true) {
+            System.out.print(action + " (y to confirm, n/0 to cancel): ");
+            String answer = input.nextLine().trim();
+            if (answer.equalsIgnoreCase("y")) {
+                return true;
+            }
+            if (answer.equalsIgnoreCase("n") || isCancel(answer)) {
+                return false;
+            }
+            System.out.println("Enter y to confirm or n/0 to cancel.");
+        }
+    }
+
+    static int readYesNo(Scanner input, String prompt, boolean defaultValue, boolean allowBlank) {
+        while (true) {
+            System.out.print(prompt);
+            String answer = input.nextLine().trim();
+            if (isCancel(answer)) {
+                return -1;
+            }
+            if (answer.equalsIgnoreCase("y")) {
+                return 1;
+            }
+            if (answer.equalsIgnoreCase("n")) {
+                return 0;
+            }
+            if (answer.isEmpty() && allowBlank) {
+                return defaultValue ? 1 : 0;
+            }
+            System.out.println("Enter y, n, or 0 to cancel.");
+        }
     }
 
     static void printCancelled() {
