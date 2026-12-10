@@ -29,7 +29,7 @@ only view and resolve tickets assigned to their account. Deleting a staff
 account reassigns its waiting tickets to the admin.
 Enter `0` at an in-progress form prompt to abandon that action. Delete,
 resolve, and approval actions proceed only after a `y` confirmation; enter `0`
-to cancel.
+or `n` to cancel. Invalid answers to `y/n` prompts ask again.
 
 This is an in-memory demo: accounts and tickets reset when the program exits.
 Passwords are stored as plain strings in memory, so do not use real credentials.
