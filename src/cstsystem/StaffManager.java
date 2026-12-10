@@ -47,15 +47,24 @@ public class StaffManager {
     }
 
     void signUp() {
-        System.out.print("Choose a username: ");
+        ConsoleUI.printCancelHint();
+        System.out.print("Choose a username (0 to cancel): ");
         String username = input.nextLine().trim();
+        if (ConsoleUI.isCancel(username)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
         if (username.isEmpty() || findUser(username) != null) {
             System.out.println("Username is empty or already in use.");
             return;
         }
 
-        System.out.print("Choose a password: ");
+        System.out.print("Choose a password (0 to cancel): ");
         String password = input.nextLine();
+        if (ConsoleUI.isCancel(password)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
         if (password.isEmpty()) {
             System.out.println("Password cannot be empty.");
             return;
@@ -78,8 +87,12 @@ public class StaffManager {
             return adminUsername;
         }
 
-        System.out.print("Assign to staff username, or press Enter for admin: ");
+        System.out.print("Assign to staff username, Enter for admin, or 0 to cancel: ");
         String username = input.nextLine().trim();
+        if (ConsoleUI.isCancel(username)) {
+            ConsoleUI.printCancelled();
+            return null;
+        }
         if (username.isEmpty()) {
             return adminUsername;
         }
@@ -136,15 +149,24 @@ public class StaffManager {
     }
 
     private void createStaffAccount() {
-        System.out.print("New staff username: ");
+        ConsoleUI.printCancelHint();
+        System.out.print("New staff username (0 to cancel): ");
         String username = input.nextLine().trim();
+        if (ConsoleUI.isCancel(username)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
         if (username.isEmpty() || findUser(username) != null) {
             System.out.println("Username is empty or already in use.");
             return;
         }
 
-        System.out.print("New staff password: ");
+        System.out.print("New staff password (0 to cancel): ");
         String password = input.nextLine();
+        if (ConsoleUI.isCancel(password)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
         if (password.isEmpty()) {
             System.out.println("Password cannot be empty.");
             return;
@@ -170,33 +192,54 @@ public class StaffManager {
 
     private void updateStaffAccount(TicketManager tickets) {
         showStaffAccounts();
-        System.out.print("Staff username to update: ");
-        User user = findUser(input.nextLine().trim());
+        ConsoleUI.printCancelHint();
+        System.out.print("Staff username to update (0 to cancel): ");
+        String oldUsername = input.nextLine().trim();
+        if (ConsoleUI.isCancel(oldUsername)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
+        User user = findUser(oldUsername);
         if (user == null || !user.role.equals("staff")) {
             System.out.println("Staff account not found.");
             return;
         }
 
         System.out.println("Leave a field empty to keep its current value.");
-        System.out.print("New username [" + user.username + "]: ");
+        System.out.print("New username [" + user.username + "] (0 to cancel): ");
         String username = input.nextLine().trim();
+        if (ConsoleUI.isCancel(username)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
         if (!username.isEmpty() && !username.equals(user.username)) {
             if (findUser(username) != null) {
                 System.out.println("That username is already in use.");
                 return;
             }
+        }
+
+        System.out.print("New password (0 to cancel): ");
+        String password = input.nextLine();
+        if (ConsoleUI.isCancel(password)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
+
+        System.out.print("Approved? y/n [" + (user.approved ? "y" : "n") + "], 0 to cancel: ");
+        String approval = input.nextLine().trim();
+        if (ConsoleUI.isCancel(approval)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
+
+        if (!username.isEmpty() && !username.equals(user.username)) {
             tickets.reassign(user.username, username);
             user.username = username;
         }
-
-        System.out.print("New password: ");
-        String password = input.nextLine();
         if (!password.isEmpty()) {
             user.password = password;
         }
-
-        System.out.print("Approved? y/n [" + (user.approved ? "y" : "n") + "]: ");
-        String approval = input.nextLine().trim();
         if (approval.equalsIgnoreCase("y")) {
             user.approved = true;
         } else if (approval.equalsIgnoreCase("n")) {
@@ -209,10 +252,19 @@ public class StaffManager {
 
     private void deleteStaffAccount(TicketManager tickets, String adminUsername) {
         showStaffAccounts();
-        System.out.print("Staff username to delete: ");
-        User user = findUser(input.nextLine().trim());
+        System.out.print("Staff username to delete (0 to cancel): ");
+        String username = input.nextLine().trim();
+        if (ConsoleUI.isCancel(username)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
+        User user = findUser(username);
         if (user == null || !user.role.equals("staff")) {
             System.out.println("Staff account not found.");
+            return;
+        }
+        if (!ConsoleUI.confirm(input, "Delete staff account " + user.username + "?")) {
+            ConsoleUI.printCancelled();
             return;
         }
         tickets.reassign(user.username, adminUsername);
@@ -233,10 +285,19 @@ public class StaffManager {
             return;
         }
 
-        System.out.print("Username to approve: ");
-        User user = findUser(input.nextLine().trim());
+        System.out.print("Username to approve (0 to cancel): ");
+        String username = input.nextLine().trim();
+        if (ConsoleUI.isCancel(username)) {
+            ConsoleUI.printCancelled();
+            return;
+        }
+        User user = findUser(username);
         if (user == null || !user.role.equals("staff") || user.approved) {
             System.out.println("No matching pending staff signup.");
+            return;
+        }
+        if (!ConsoleUI.confirm(input, "Approve " + user.username + "?")) {
+            ConsoleUI.printCancelled();
             return;
         }
         user.approved = true;

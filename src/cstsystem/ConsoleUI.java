@@ -37,4 +37,21 @@ public class ConsoleUI {
         System.out.print("Press Enter to continue...");
         input.nextLine();
     }
+
+    static boolean isCancel(String value) {
+        return value.trim().equals("0");
+    }
+
+    static boolean confirm(Scanner input, String action) {
+        System.out.print(action + " (y to confirm, 0 to cancel): ");
+        return input.nextLine().trim().equalsIgnoreCase("y");
+    }
+
+    static void printCancelled() {
+        System.out.println("Action cancelled.");
+    }
+
+    static void printCancelHint() {
+        System.out.println("Enter 0 at any prompt to cancel.");
+    }
 }
