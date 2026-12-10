@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class CSTSystem {
 
     public static void main(String[] args) {
+        ConsoleUI.clearScreen();
         Scanner input = new Scanner(System.in);
         StaffManager staff = new StaffManager(input);
         TicketManager tickets = new TicketManager(input);
