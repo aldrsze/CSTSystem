@@ -14,13 +14,15 @@ public class CSTSystem {
 
         System.out.println("Accounts and tickets reset when the program exits.");
         users.add(createAdminAccount(input));
+        System.out.println("Administrator account created.");
+        waitForEnter(input);
 
         int nextId = 1;
         boolean running = true;
 
         while (running) {
-            System.out.println();
-            System.out.println("----- CUSTOMER SERVICE TICKETING SYSTEM -----");
+            clearScreen();
+            printHeader("CUSTOMER SERVICE TICKETING SYSTEM");
             System.out.println("1. Log in");
             System.out.println("2. Sign up as staff");
             System.out.println("3. Exit");
@@ -30,17 +32,21 @@ public class CSTSystem {
                 User user = logIn(input, users);
                 if (user != null) {
                     if (user.role.equals("admin")) {
-                        nextId = adminMenu(input, users, vipQueue, regularQueue, nextId);
+                        nextId = adminMenu(input, users, vipQueue, regularQueue, nextId, user);
                     } else {
                         staffMenu(input, vipQueue, regularQueue, user);
                     }
+                } else {
+                    waitForEnter(input);
                 }
             } else if (choice == 2) {
                 signUpAsStaff(input, users);
+                waitForEnter(input);
             } else if (choice == 3) {
                 running = false;
             } else {
                 System.out.println("Invalid choice, try again.");
+                waitForEnter(input);
             }
         }
 
@@ -85,7 +91,6 @@ public class CSTSystem {
                     System.out.println("Your staff account is waiting for admin approval.");
                     return null;
                 }
-                System.out.println("Logged in as " + user.role + ".");
                 return user;
             }
         }
@@ -124,10 +129,11 @@ public class CSTSystem {
     }
 
     private static int adminMenu(Scanner input, LinkedList<User> users,
-            Queue<Ticket> vipQueue, Queue<Ticket> regularQueue, int nextId) {
+            Queue<Ticket> vipQueue, Queue<Ticket> regularQueue, int nextId, User user) {
         while (true) {
-            System.out.println();
-            System.out.println("----- ADMIN MENU -----");
+            clearScreen();
+            printHeader("ADMIN MENU");
+            System.out.println("Welcome, " + user.username + ".");
             System.out.println("1. Create and assign ticket");
             System.out.println("2. View all tickets");
             System.out.println("3. Resolve next ticket");
@@ -151,6 +157,7 @@ public class CSTSystem {
             } else {
                 System.out.println("Invalid choice, try again.");
             }
+            waitForEnter(input);
         }
     }
 
@@ -271,8 +278,9 @@ public class CSTSystem {
     private static void staffMenu(Scanner input, Queue<Ticket> vipQueue,
             Queue<Ticket> regularQueue, User user) {
         while (true) {
-            System.out.println();
-            System.out.println("----- STAFF MENU -----");
+            clearScreen();
+            printHeader("STAFF MENU");
+            System.out.println("Welcome, " + user.username + ".");
             System.out.println("1. View my assigned tickets");
             System.out.println("2. Resolve my next assigned ticket");
             System.out.println("3. Log out");
@@ -287,7 +295,34 @@ public class CSTSystem {
             } else {
                 System.out.println("Invalid choice, try again.");
             }
+            waitForEnter(input);
         }
+    }
+
+    private static void clearScreen() {
+        if (System.console() != null) {
+            System.out.print("\u001B[2J\u001B[H");
+            System.out.flush();
+        }
+    }
+
+    private static void printHeader(String title) {
+        if (System.console() == null) {
+            System.out.println("----------------------------------------");
+            System.out.println("  " + title);
+            System.out.println("----------------------------------------");
+            return;
+        }
+
+        System.out.println("════════════════════════════════════════");
+        System.out.println("  " + title + "  ");
+        System.out.println("════════════════════════════════════════");
+    }
+
+    private static void waitForEnter(Scanner input) {
+        System.out.println();
+        System.out.print("Press Enter to continue...");
+        input.nextLine();
     }
 
     private static void showAssignedTickets(Queue<Ticket> vipQueue,
