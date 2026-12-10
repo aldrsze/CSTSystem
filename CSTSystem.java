@@ -1,6 +1,6 @@
 import java.util.LinkedList;
 import java.util.Queue;
-import java.io.Console;
+import java.util.Scanner;
 
 // Customer Service Ticketing System
 // Shows how a Queue works (FIFO = First In, First Out)
@@ -31,7 +31,7 @@ public class CSTSystem {
     }
 
     public static void main(String[] args) {
-        Console con = System.console();
+        Scanner input = new Scanner(System.in);
 
         Queue<Ticket> vipQueue = new LinkedList<>();
         Queue<Ticket> regularQueue = new LinkedList<>();
@@ -47,13 +47,17 @@ public class CSTSystem {
             System.out.println("3. View next ticket");
             System.out.println("4. Show all waiting tickets");
             System.out.println("5. Exit");
-            choice = Integer.parseInt(con.readLine("Choose: "));
+            System.out.print("Choose: ");
+            choice = Integer.parseInt(input.nextLine());
 
             if (choice == 1) {
                 // add ticket to the back of the queue
-                String name = con.readLine("Customer name: ");
-                String problem = con.readLine("Problem: ");
-                String isVip = con.readLine("Is this a VIP (y/n): ");
+                System.out.print("Customer name: ");
+                String name = input.nextLine();
+                System.out.print("Problem: ");
+                String problem = input.nextLine();
+                System.out.print("Is this a VIP (y/n): ");
+                String isVip = input.nextLine();
 
                 if (isVip.equals("y")) {
                     Ticket t = new Ticket(nextId, name, problem, true);
@@ -69,10 +73,10 @@ public class CSTSystem {
                 // VIP queue goes first
                 if (!vipQueue.isEmpty()) {
                     Ticket t = vipQueue.remove();
-                    System.out.printf("Resolved: %d\n", t);
+                    System.out.printf("Resolved: %s\n", t);
                 } else if (!regularQueue.isEmpty()) {
                     Ticket t = regularQueue.remove();
-                    System.out.printf("Resolved: %d\n", t);
+                    System.out.printf("Resolved: %s\n", t);
                 } else {
                     System.out.printf("No tickets to resolve.\n");
                 }
