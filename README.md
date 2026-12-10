@@ -13,6 +13,8 @@ sh ./run.sh
 ```
 
 Both scripts compile the Java files into `out` and start the application.
+Interactive terminals clear between menus and use Unicode headers. Results
+pause until Enter is pressed; redirected input uses plain-text headers.
 
 The Java files are grouped under `src\cstsystem`; `CSTSystem` contains the
 program flow, while `Ticket` and `User` hold their related data.
