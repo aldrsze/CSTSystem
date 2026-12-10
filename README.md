@@ -2,8 +2,10 @@
 
 A Java console app for creating, assigning, and resolving customer service tickets.
 
-### Presentation
-No presentation media yet.
+### Screenshots
+![Admin menu showing ticket and staff management options](screenshots/screenshot-2.jpg)
+
+![Staff menu showing assigned-ticket actions](screenshots/screenshot-1.jpg)
 
 ### Technologies
 - Java
